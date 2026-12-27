@@ -20,44 +20,34 @@ This is **detection only**. It does not identify students by name or mark attend
 This project installs the TensorFlow backend for the `retina-face` library.
 
 ## Run on Windows
-1. Extract the ZIP file.
-2. Open PowerShell or Command Prompt in the `retinaface_dashboard` folder.
+
+1. Clone the repository or download it as a ZIP file.
+2. Open PowerShell or Command Prompt inside the project folder.
 3. Create a virtual environment:
 
-   ```powershell
    py -3.11 -m venv .venv
-   ```
 
-   If Python 3.11 is not installed, install 64-bit Python 3.11 first.
+4. Activate the environment.
 
-4. Activate the environment in PowerShell:
+   PowerShell:
+   .\.venv\Scripts\Activate.ps1
 
-   ```powershell
-   .\\.venv\\Scripts\\Activate.ps1
-   ```
+   Command Prompt:
+   .venv\Scripts\activate.bat
 
-   Or in Command Prompt:
+5. Install the required packages:
 
-   ```bat
-   .venv\\Scripts\\activate.bat
-   ```
-
-5. Install the packages:
-
-   ```powershell
    python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
 
-6. Start the server:
+   python -m pip install -r requirements.txt
 
-   ```powershell
+6. Start the Flask server:
+
    python app.py
-   ```
 
-7. Open **http://127.0.0.1:5000** in Chrome or Edge. Keep the terminal open while using the app.
+7. Open this URL in Chrome or Edge:
 
-The first detection can take longer while the model initialises and obtains any required pretrained weights.
+   http://127.0.0.1:5000
 
 ## Use the dashboard
 - **Choose image:** upload a classroom image; RetinaFace runs once and the detected face crops appear on the right.
