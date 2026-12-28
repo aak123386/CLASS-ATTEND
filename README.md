@@ -1,67 +1,144 @@
-# Smart Classroom Attendance — RetinaFace Dashboard
+# Class Attend – Smart Classroom Attendance System
 
-A small Flask web dashboard for the first computer-vision stage of the classroom attendance project.
+A computer-vision-based classroom monitoring project designed to automate the initial stages of student attendance using classroom images and video.
 
-### What it does
-- Upload a classroom photo or use the browser webcam.
-- Run RetinaFace face detection on the image/frame.
-- Draw bounding boxes and facial landmarks over the image preview.
-- Crop each detected face and show the crops in a panel on the right.
-- Display a confidence score and bounding-box coordinates.
+The current prototype focuses on face detection using RetinaFace through a Flask-based web dashboard.
 
-This is **detection only**. It does not identify students by name or mark attendance. AdaFace matching, timetable lookup, section validation, and attendance database storage are later modules.
+## Project Overview
 
-## Requirements
-- Windows 10/11, 64-bit
-- Python 3.10 or 3.11, 64-bit recommended
-- Chrome or Edge for webcam use
-- Internet access for installing packages and initial model setup
+Class Attend aims to simplify classroom attendance by reducing the need for manual attendance marking. The system uses computer vision to detect faces from classroom images and webcam frames.
 
-This project installs the TensorFlow backend for the `retina-face` library.
+The current implementation demonstrates the face detection stage. Student identification and automated attendance management are planned as subsequent modules.
 
-## Run on Windows
+## Features
 
-1. Clone the repository or download it as a ZIP file.
-2. Open PowerShell or Command Prompt inside the project folder.
+- Upload classroom images for face detection.
+- Use a browser webcam for real-time frame processing.
+- Detect multiple faces using RetinaFace.
+- Display bounding boxes and facial landmarks.
+- Show individual detected face crops.
+- Display detection confidence scores and bounding-box coordinates.
+- Simple Flask-based web dashboard.
+
+## Technologies Used
+
+- Python
+- Flask
+- RetinaFace
+- TensorFlow
+- HTML
+- CSS
+- JavaScript
+- OpenCV
+
+## Project Screenshots
+
+### HOME PAGE
+![Home Page](project_images/homepage.png)
+
+### Face Detection
+![Face Detection](project_images/facedetection.png)
+
+### Attendance Interface
+![Attendance Interface](project_images/attendance_result.png)
+
+## Project Structure
+
+
+Class-Attend/
+│
+├── app.py
+├── register_students.py
+├── rebuild_embeddings.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+│
+└── project_images/
+    ├── homepage.png
+    ├── face-detection.png
+    ├── detected-faces.png
+    └── attendance-result.png
+
+## Installation and Setup
+
+**Requirements**
+- Windows 10/11
+- Python 3.10 or 3.11 (64-bit recommended)
+- Chrome or Edge
+
+**Steps**
+
+1. Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+2. Open the project directory:
+
+```bash
+cd Class-Attend
+```
+
 3. Create a virtual environment:
 
-   py -3.11 -m venv .venv
+```bash
+py -3.11 -m venv .venv
+```
 
-4. Activate the environment.
+4. Activate it:
 
-   PowerShell:
-   .\.venv\Scripts\Activate.ps1
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-   Command Prompt:
-   .venv\Scripts\activate.bat
+5. Install dependencies:
 
-5. Install the required packages:
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-   python -m pip install --upgrade pip
+6. Run the Flask application:
 
-   python -m pip install -r requirements.txt
+```bash
+python app.py
+```
 
-6. Start the Flask server:
+7. Open in your browser:
 
-   python app.py
+http://127.0.0.1:5000
 
-7. Open this URL in Chrome or Edge:
+## Current Development Status
 
-   http://127.0.0.1:5000
+**Implemented**
+- Flask dashboard
+- Image upload
+- Webcam frame processing
+- RetinaFace face detection
+- Face crop display
 
-## Use the dashboard
-- **Choose image:** upload a classroom image; RetinaFace runs once and the detected face crops appear on the right.
-- **Start webcam:** allow browser access; selected frames are sent to the local server about once every 1.4 seconds.
-- **Detection threshold:** lower it a little if faces are being missed. A lower threshold can increase false detections.
-- **Stop camera:** ends the webcam stream.
-
-## Troubleshooting
-- **`No module named retinaface`:** activate `.venv` and run `pip install -r requirements.txt`.
-- **TensorFlow install error:** check you are using 64-bit Python 3.10 or 3.11 and recreate the virtual environment.
-- **Camera denied:** allow camera permission for localhost and close apps already using the camera.
-- **No faces detected:** try clearer images, better lighting, or a slightly lower threshold.
-- **Slow detection:** use smaller images and close other CPU-heavy programs.
-- **Port conflict:** in PowerShell run `$env:PORT=5001; python app.py`, then open `http://127.0.0.1:5001`.
+**Future Development**
+- AdaFace-based student identification
+- Student database integration
+- Faculty and timetable validation
+- Section-wise student verification
+- Automated attendance storage
 
 ## Privacy
-Images and crops are processed by the local app and are not saved by this prototype. Do not use real student images without institutional approval and any required consent. Before a larger deployment, add appropriate access controls, secure storage, and retention/deletion rules.
+
+The current prototype processes images locally. Do not use real student images without institutional approval and required consent. Future deployment will require appropriate access controls and data-retention policies.
+
+## Project Goal
+
+To develop a practical classroom attendance solution that combines computer vision with student verification and attendance management.
