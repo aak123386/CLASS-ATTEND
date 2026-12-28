@@ -1,3 +1,11 @@
+<<<<<<< HEAD
 flask
 opencv-python
 retina-face
+tensorflow
+=======
+flask
+opencv-python
+retina-face
+tensorflow
+>>>>>>> origin/main
