@@ -1,49 +1,54 @@
 # CLASS ATTEND
 ### Smart Classroom Attendance System Using RetinaFace & AdaFace
 
-Class Attend is a computer-vision-based project designed to explore automated student attendance in classrooms. It aims to reduce the time spent on traditional attendance methods by using classroom images and camera input to detect student faces.
+Class Attend is a computer-vision-based classroom attendance project designed to make the attendance process smarter and more efficient.
 
-The project uses **RetinaFace for face detection** and includes **AdaFace as the face-recognition module** for the next stage of development.
+The system uses **RetinaFace for face detection** and **AdaFace for face recognition and facial feature extraction**. A Flask-based web dashboard provides an interface to process classroom images and webcam input.
 
-The current Flask dashboard demonstrates classroom image processing, face detection, bounding boxes, facial landmarks and individual face extraction.
+The project aims to reduce the time and manual effort involved in traditional attendance methods by exploring camera-based student detection and recognition.
 
+---
 
 ## 1. Problem Statement
 
-Traditional attendance methods can consume valuable classroom time. In large classrooms, biometric attendance systems may also create queues and delays.
+Traditional classroom attendance methods can consume valuable lecture time, particularly in classrooms with a large number of students.
 
-Class Attend explores a camera-based approach in which classroom images can be processed to detect multiple faces and support the development of an automated attendance workflow.
+Biometric attendance systems may also require students to wait in queues, making the process inconvenient.
+
+Class Attend explores a camera-based approach that can process classroom images, detect multiple faces and support automated student recognition and attendance management.
 
 ## 2. Proposed Solution
 
-The proposed system is being developed through the following stages:
+Class Attend combines two computer-vision models:
 
-1. Capture a classroom image or webcam frame.
-2. Detect multiple faces using RetinaFace.
-3. Extract individual face regions from the detected image.
-4. Generate facial embeddings using AdaFace.
-5. Compare embeddings with registered student data.
-6. Develop attendance validation using classroom, faculty and timetable information.
+- **RetinaFace:** Detects faces in classroom images and identifies their locations.
+- **AdaFace:** Processes detected faces and generates facial embeddings for recognition.
 
-**Current implementation:** RetinaFace-based face detection through a Flask dashboard. AdaFace source code is included separately, and its integration into the dashboard is pending.
+The Flask dashboard connects the different stages and provides a user-friendly interface for interacting with the system.
 
-## 3. Technologies and Algorithms
-```
-| Technology / Algorithm | Purpose |
+The project also includes student registration and embedding-related utilities to support the recognition workflow.
+
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
 | Python | Core programming language |
 | Flask | Backend web application |
 | RetinaFace | Face detection and facial landmark localisation |
-| AdaFace | Face embedding and recognition module |
+| AdaFace | Face recognition and facial embedding generation |
 | HTML | Dashboard structure |
-| CSS | User interface styling |
+| CSS | Dashboard styling |
 | JavaScript | Frontend interactions |
 | CSV | Student and attendance-related records |
-```
+
+## 4. Core Algorithms
+
 ### RetinaFace — Face Detection
 
-RetinaFace is the primary face-detection algorithm used in the current implementation.
+RetinaFace is used as the primary face-detection algorithm.
 
-It is responsible for:
+Its role includes:
+
 - Detecting multiple faces in classroom images.
 - Locating faces using bounding boxes.
 - Detecting facial landmarks.
@@ -52,66 +57,72 @@ It is responsible for:
 
 ### AdaFace — Face Recognition
 
-AdaFace is included as a separate face-recognition module.
+AdaFace is integrated into the project as the face-recognition component.
 
-Its role in the proposed pipeline is to:
-- Generate facial feature embeddings.
-- Support comparison between detected faces and registered student data.
-- Help develop student identity matching.
+Its role includes:
 
-AdaFace integration with the current Flask dashboard is still pending.
+- Processing detected face images.
+- Generating 512-dimensional facial embeddings.
+- Extracting discriminative facial features.
+- Supporting facial similarity comparison and student recognition.
 
-## 4. System Architecture
-   ```
-       Classroom Camera / Image
-                 |
-                 v
-           Flask Dashboard
-                 |
-                 v
-       RETINAFACE DETECTION
-                 |
-                 v
-        Face Bounding Boxes
-        and Facial Landmarks
-                 |
-                 v
-        Individual Face Crops
-                 |
-                 v
-        ADAFACE EMBEDDINGS
-          (Integration Pending)
-                 |
-                 v
-       Registered Student Data
-                 |
-                 v
-       Student Identity Matching
-                 |
-                 v
-        Attendance Validation
-    ```
-The first three stages are implemented in the current dashboard. The subsequent recognition and attendance stages represent ongoing and planned development.
+Together, RetinaFace and AdaFace form the computer-vision pipeline of Class Attend.
 
-## 5. Key Features
+## 5. System Workflow
 
-- Classroom image upload.
-- Browser webcam capture.
-- Multiple-face detection using RetinaFace.
-- Bounding-box visualisation.
-- Facial landmark detection.
-- Individual face-crop extraction.
-- Detection confidence and bounding-box coordinates.
-- Flask-based interactive dashboard.
-- Separate student registration and embedding-related utilities.
-- AdaFace source module included in the repository.
-
-## 6. Project Structure
+```text
+       Classroom Image / Webcam
+                  |
+                  v
+            Flask Dashboard
+                  |
+                  v
+        RetinaFace Face Detection
+                  |
+                  v
+          Facial Landmarks
+          and Bounding Boxes
+                  |
+                  v
+           Face Extraction
+                  |
+                  v
+           AdaFace Model
+                  |
+                  v
+        Facial Embedding Generation
+                  |
+                  v
+        Student Recognition Workflow
+                  |
+                  v
+         Attendance Management
 ```
+
+## 6. Key Features
+
+- Upload classroom images through the web dashboard.
+- Capture images using the browser webcam.
+- Detect multiple faces using RetinaFace.
+- Display bounding boxes and facial landmarks.
+- Extract individual face crops.
+- Display detection confidence and bounding-box coordinates.
+- Process faces using the integrated AdaFace module.
+- Generate facial embeddings.
+- Student registration and embedding-related utilities.
+- Flask-based interactive dashboard.
+
+## 7. Project Structure
+
+```text
 CLASS-ATTEND/
 │
 ├── AdaFace/
-│   └── Face recognition module source
+│   ├── face_alignment/
+│   ├── inference.py
+│   ├── net.py
+│   ├── README.md
+│   └── LICENSE
 │
 ├── data/
 │   ├── students.csv
@@ -143,29 +154,31 @@ CLASS-ATTEND/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-  ```
-## 7. Dashboard Screenshots
+```
+
+## 8. Dashboard Screenshots
 
 ### Homepage
 
-![Class Attend Dashboard](project_images/homepage.png)
+![Class Attend Homepage](project_images/homepage.png)
 
 ### Face Detection
 
-![RetinaFace Detection](project_images/facedetection.png)
+![RetinaFace Face Detection](project_images/facedetection.png)
 
-### Attendance Result Preview
+### Attendance Result
 
 ![Attendance Result](project_images/attendance_result.png)
 
-## 8. Installation and Setup
+## 9. Installation and Setup
 
 ### Prerequisites
 
-- Windows 10/11
+- Windows 10 or Windows 11
 - Python 3.11 (64-bit recommended)
 - Git
-- Chrome or Microsoft Edge
+- Google Chrome or Microsoft Edge
+- Internet connection for installing dependencies
 
 ### Step 1: Clone the Repository
 
@@ -173,7 +186,7 @@ CLASS-ATTEND/
 git clone https://github.com/aak123386/CLASS-ATTEND.git
 ```
 
-### Step 2: Navigate to the Project
+### Step 2: Open the Project Directory
 
 ```bash
 cd CLASS-ATTEND
@@ -185,7 +198,9 @@ cd CLASS-ATTEND
 py -3.11 -m venv .venv
 ```
 
-### Step 4: Activate the Environment
+### Step 4: Activate the Virtual Environment
+
+For PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -206,46 +221,51 @@ python app.py
 
 ### Step 7: Open the Dashboard
 
-Open the following address in your browser:
+Open your browser and visit:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## 9. Development Status
-```
+## 10. Development Status
+
 | Component | Status |
-| Flask dashboard | Implemented |
-| Image upload | Implemented |
+|---|---|
+| Flask web dashboard | Implemented |
+| Classroom image upload | Implemented |
 | Webcam capture | Implemented |
 | RetinaFace face detection | Implemented |
 | Facial landmark detection | Implemented |
 | Face crop extraction | Implemented |
+| AdaFace integration | Implemented |
+| Facial embedding generation | Implemented |
 | Student registration utilities | Available |
-| AdaFace source code | Included separately |
-| AdaFace dashboard integration | Implemented |
-| Student identity matching | Implemented |
-| Attendance validation | Implemented |
-| Faculty and timetable validation | Planned |
-| ERP integration | Future scope |
-```
-## 10. Future Enhancements
+| Embedding generation utilities | Available |
+| Attendance validation | Further development |
+| Faculty and timetable verification | Planned |
+| College ERP integration | Future scope |
 
-- Integrate AdaFace with the RetinaFace detection pipeline.
-- Match detected faces with registered student records.
-- Improve recognition in crowded classroom environments.
-- Add section-wise and classroom-wise validation.
-- Introduce faculty and lecture timetable verification.
-- Maintain validated attendance records.
+## 11. Future Scope
+
+The project can be extended with the following improvements:
+
+- Improve student recognition in crowded classroom environments.
+- Develop reliable section-wise student verification.
+- Integrate faculty and lecture timetable validation.
+- Improve attendance record management.
+- Add safeguards against duplicate or incorrect attendance entries.
 - Explore integration with the existing college ERP system.
+- Improve processing performance for classroom video streams.
 
-## 11. Privacy and Responsible Use
+## 12. Privacy and Responsible Use
 
-This project is a prototype. Real student photographs and attendance records should only be used with appropriate institutional approval and consent. A larger deployment should include access controls, secure storage and data-retention policies.
+Class Attend is a prototype involving facial data. Real student photographs and attendance records should only be used with appropriate institutional approval and consent.
 
-## 12. Repository
+A larger deployment should include secure storage, access controls and suitable data-retention and deletion policies.
 
-**GitHub:** https://github.com/aak123386/CLASS-ATTEND
+## 13. Repository
+
+**GitHub Repository:** [CLASS-ATTEND](https://github.com/aak123386/CLASS-ATTEND)
 
 ---
 
