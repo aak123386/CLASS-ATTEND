@@ -107,7 +107,7 @@ The first three stages are implemented in the current dashboard. The subsequent 
 - AdaFace source module included in the repository.
 
 ## 6. Project Structure
-```txt
+```
 CLASS-ATTEND/
 │
 ├── AdaFace/
