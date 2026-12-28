@@ -28,7 +28,7 @@ The proposed system is being developed through the following stages:
 **Current implementation:** RetinaFace-based face detection through a Flask dashboard. AdaFace source code is included separately, and its integration into the dashboard is pending.
 
 ## 3. Technologies and Algorithms
-
+```
 | Technology / Algorithm | Purpose |
 | Python | Core programming language |
 | Flask | Backend web application |
@@ -38,7 +38,7 @@ The proposed system is being developed through the following stages:
 | CSS | User interface styling |
 | JavaScript | Frontend interactions |
 | CSV | Student and attendance-related records |
-
+```
 ### RetinaFace — Face Detection
 
 RetinaFace is the primary face-detection algorithm used in the current implementation.
@@ -62,7 +62,7 @@ Its role in the proposed pipeline is to:
 AdaFace integration with the current Flask dashboard is still pending.
 
 ## 4. System Architecture
-   ```text
+   ```
        Classroom Camera / Image
                  |
                  v
@@ -213,7 +213,7 @@ http://127.0.0.1:5000
 ```
 
 ## 9. Development Status
-
+```
 | Component | Status |
 | Flask dashboard | Implemented |
 | Image upload | Implemented |
@@ -228,7 +228,7 @@ http://127.0.0.1:5000
 | Attendance validation | Implemented |
 | Faculty and timetable validation | Planned |
 | ERP integration | Future scope |
-
+```
 ## 10. Future Enhancements
 
 - Integrate AdaFace with the RetinaFace detection pipeline.
