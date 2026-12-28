@@ -244,3 +244,43 @@ input_videos/
 
 # Test video
 test_video.mp4
+AdaFace_git_backup/
+
+# AdaFace training and evaluation files
+AdaFace/assets/
+AdaFace/dataset/
+AdaFace/validation_hq/
+AdaFace/validation_lq/
+AdaFace/validation_mixed/
+AdaFace/scripts/
+
+# AdaFace unnecessary files
+AdaFace/caffe_models/
+AdaFace/face_alignment/test_images/
+AdaFace/face_alignment/mtcnn_pytorch/caffe_models/
+AdaFace/face_alignment/mtcnn_pytorch/images/
+AdaFace/face_alignment/mtcnn_pytorch/*.ipynb
+
+# Python cache
+**/__pycache__/
+
+# Unnecessary AdaFace training files
+AdaFace/README_TRAIN.md
+AdaFace/config.py
+AdaFace/convert.py
+AdaFace/data.py
+AdaFace/evaluate_utils.py
+AdaFace/head.py
+AdaFace/main.py
+AdaFace/register_students.py
+AdaFace/requirements.txt
+AdaFace/test_adaface_cpu.py
+AdaFace/train_val.py
+AdaFace/utils.py
+
+# Nested MTCNN documentation and scripts
+AdaFace/face_alignment/mtcnn_pytorch/.gitignore
+AdaFace/face_alignment/mtcnn_pytorch/LICENSE
+AdaFace/face_alignment/mtcnn_pytorch/README.md
+AdaFace/face_alignment/mtcnn_pytorch/extract_weights_from_caffe_models.py
+AdaFace/.gitignore
