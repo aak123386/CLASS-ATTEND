@@ -62,7 +62,7 @@ Its role in the proposed pipeline is to:
 AdaFace integration with the current Flask dashboard is still pending.
 
 ## 4. System Architecture
-
+   ```text
        Classroom Camera / Image
                  |
                  v
@@ -90,7 +90,7 @@ AdaFace integration with the current Flask dashboard is still pending.
                  |
                  v
         Attendance Validation
-
+    ```
 The first three stages are implemented in the current dashboard. The subsequent recognition and attendance stages represent ongoing and planned development.
 
 ## 5. Key Features
@@ -107,7 +107,7 @@ The first three stages are implemented in the current dashboard. The subsequent 
 - AdaFace source module included in the repository.
 
 ## 6. Project Structure
-
+```txt
 CLASS-ATTEND/
 │
 ├── AdaFace/
@@ -143,7 +143,7 @@ CLASS-ATTEND/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-
+  ```
 ## 7. Dashboard Screenshots
 
 ### Homepage
